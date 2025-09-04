@@ -27,8 +27,8 @@ services:
     ports:
       - "9093:9093"
     volumes:
-      # вот тут 
       - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+      # вот тут 
       - ./alertmanager/templates:/etc/alertmanager/templates
       - alertmanager-data:/alertmanager
     command:

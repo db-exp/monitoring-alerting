@@ -14,7 +14,7 @@ fi
 # Создаем временный конфиг с подстановкой переменных
 cat > "$CONFIG_OUTPUT" << EOF
 global:
-  resolve_timeout: 5m
+  resolve_timeout: 1m
 
 templates:
   - '/etc/alertmanager/templates/*.tmpl'
@@ -24,8 +24,8 @@ route:
   
   group_by: ['alertname', 'severity']
   group_wait: 30s
-  group_interval: 5m
-  repeat_interval: 1h
+  group_interval: 1m
+  repeat_interval: 5m
   
   routes:
     - match:
@@ -34,8 +34,8 @@ route:
       receiver: 'telegram-critical'
       group_by: ['alertname']
       group_wait: 10s
-      group_interval: 2m
-      repeat_interval: 30m
+      group_interval: 1m
+      repeat_interval: 2m
     
     - match:
         severity: warning
@@ -43,8 +43,8 @@ route:
       receiver: 'telegram-warning'
       group_by: ['alertname']
       group_wait: 30s
-      group_interval: 5m
-      repeat_interval: 2h
+      group_interval: 1m
+      repeat_interval: 2m
 
 receivers:
   - name: 'telegram-default'
